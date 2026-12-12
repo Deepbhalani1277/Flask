@@ -13,7 +13,10 @@
         "gmail-user":"your email@gmail.com",
         "gmail-password":"password",
         "About_text":"Hi, I am Deep, a passionate programmer and blogger. I love to share my knowledge and experiences through this blog. Stay tuned for more updates!",
-        "no_of_posts":2
+        "no_of_posts":2,
+        "login_img":"bootstrap-solid.svg",
+        "admin_user":"deep",
+        "admin_password":"deep"
     }
 
 } 

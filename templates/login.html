@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+<style>
+    .form-signin {
+        width: 100%;
+        max-width: 330px;
+        padding: 15px;
+        margin: auto;
+    }
+</style>
+  <div class="text-center" style="padding-top: 100px; padding-bottom: 100px;">
+    <form class="form-signin", action="{{ url_for('dashboard') }}" method="post">
+      {% set fname = 'assets/img/'+  params['login_img']  %}
+      <!-- <img class="mb-4" src="{{ params.login_img }}" alt="" width="72" height="72"> -->
+      <img class="mb-4" src="{{ url_for('static', filename=fname) }}" alt="" width="72" height="72">
+      <h1 class="h3 mb-3 font-weight-normal">admin login</h1>
+      <label for="inputEmail" class="sr-only">Email address</label>
+      <input type="email" id="inputEmail" class="form-control" placeholder="Email address" required autofocus>
+      <label for="inputPassword" class="sr-only">Password</label>
+      <input type="password" id="inputPassword" class="form-control" placeholder="Password" required>
+      <div class="checkbox mb-3">
+        <label>
+          <input type="checkbox" value="remember-me"> Remember me
+        </label>
+      </div>
+      <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
+      <p class="mt-5 mb-3 text-muted">&copy; {{ params.blog_name }} 2017-2018</p>
+    </form>
+</div>
+{%endblock%}
