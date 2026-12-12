@@ -2,12 +2,22 @@ from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 import json
+from flask_mail import Mail
 
 with open('templates/config.json', 'r') as c:
     params = json.load(c)["params"]
 
 
 app = Flask(__name__)
+app.config.update(
+    MAIL_SERVER='smtp.gmail.com',
+    MAIL_PORT='465',
+    MAIL_USE_SSL=True,
+    MAIL_USERNAME=params['gmail-user'],
+    MAIL_PASSWORD=params['gmail-password']
+)
+
+mail = Mail(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://root:@localhost/flasklearn"
 db = SQLAlchemy(app)
 
@@ -51,6 +61,11 @@ def contact():
         entry = Contacts(name=name, phone_num=phone, mesg=message,date = datetime.now(), email=email)
         db.session.add(entry)
         db.session.commit()
+        mail.send_message('New message from ' + name,
+                          sender=email,
+                          recipients=[params['gmail-user']],
+                          body=message + "\n" + phone
+                          )
 
     return render_template('contact.html',params=params)
 

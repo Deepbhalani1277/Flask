@@ -9,6 +9,8 @@
         "tw_url":"https://twitter.com",
         "gh_url":"https://github.com",
         "blog_name":"deeps Blog",
-        "tag_line":"A Blog for the new age"
+        "tag_line":"A Blog for the new age",
+        "gmail-user":"your gmail@gmail.com",
+        "gmail-password":"enter your password"
     }
 } 
