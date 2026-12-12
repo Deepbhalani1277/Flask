@@ -5,7 +5,7 @@ import json
 from flask_mail import Mail
 
 with open('templates/config.json', 'r') as c:
-    params = json.load(c)["params"]
+    params = json.loads(c.read())["params"]
 
 
 app = Flask(__name__)
@@ -36,10 +36,22 @@ class Contacts(db.Model):
     date = db.Column(db.DateTime, nullable=True)
     email = db.Column(db.String(50), nullable=False)
 
+class Posts(db.Model):
+    sno = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(80), nullable=False)
+    slug = db.Column(db.String(21), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    img_file = db.Column(db.String(12), nullable=True)
+    date = db.Column(db.DateTime, nullable=True)
 
 @app.route('/')
 def home():
     return render_template('index.html', params=params)
+
+@app.route('/post/<string:post_slug>', methods=['GET'])
+def post_route(post_slug):
+    post = Posts.query.filter_by(slug=post_slug).first()
+    return render_template('post.html', params=params, post=post)
 
 @app.route('/about')
 def about():
