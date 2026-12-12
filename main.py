@@ -39,6 +39,7 @@ class Contacts(db.Model):
 class Posts(db.Model):
     sno = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(80), nullable=False)
+    tagline = db.Column(db.String(80), nullable=False)
     slug = db.Column(db.String(21), nullable=False)
     content = db.Column(db.Text, nullable=False)
     img_file = db.Column(db.String(12), nullable=True)
@@ -46,7 +47,8 @@ class Posts(db.Model):
 
 @app.route('/')
 def home():
-    return render_template('index.html', params=params)
+    posts = Posts.query.filter_by().all()[0:params['no_of_posts']]
+    return render_template('index.html', params=params, posts= posts)
 
 @app.route('/post/<string:post_slug>', methods=['GET'])
 def post_route(post_slug):
