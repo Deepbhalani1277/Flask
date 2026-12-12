@@ -21,10 +21,10 @@
     <div class="row gx-4 gx-lg-5 justify-content-center">
         <div class="col-md-10 col-lg-8 col-xl-7">
             <h1>upload a file</h1>
-            <div class="row">
                 we will add a file upload form here
-            </div>
             <h1>edit posts</h1>
+            <a class="btn btn-primary mb-3" href="{{ url_for('edit', sno='0') }}">Add new post</a>
+            <a class="btn btn-primary mb-3" href="/logout">logout</a>
             <table class="table">
                 <thead>
                     <tr>
@@ -42,7 +42,7 @@
                         <td>{{post.sno}}</td>
                         <td>{{post.title}}</td>
                         <td>{{post.date}}</td>
-                        <td><button>edit</button></td>
+                        <td><a href="/edit/{{ post.sno }}"><button>edit</button></a></td>
                         <td><button>delete</button></td>
                     </tr>
                     {% endfor %}
