@@ -1,10 +1,21 @@
 from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+import json
+
+with open('templates/config.json', 'r') as c:
+    params = json.load(c)["params"]
+
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://root:@localhost/flasklearn"
 db = SQLAlchemy(app)
+
+local_Server = True
+if local_Server:
+    app.config['SQLALCHEMY_DATABASE_URI'] = params['local_uri']
+else:
+    app.config['SQLALCHEMY_DATABASE_URI'] = params['prod_uri']
 
 
 class Contacts(db.Model):
@@ -18,16 +29,16 @@ class Contacts(db.Model):
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html', params=params)
 
 @app.route('/about')
 def about():
-    return render_template('about.html')
+    return render_template('about.html',params=params)
 
 
 @app.route('/bootstrap')
 def bootstrap():
-    return render_template('bootstrap.html')
+    return render_template('bootstrap.html',params=params)
 
 
 @app.route('/contact' , methods = ['GET', 'POST'])
@@ -41,17 +52,16 @@ def contact():
         db.session.add(entry)
         db.session.commit()
 
-    return render_template('contact.html')
+    return render_template('contact.html',params=params)
 
 
 @app.route('/post')
 def post():
-    return render_template('post.html')
-
+    return render_template('post.html', params=params)
 
 @app.route('/deep')
 def deep():
-    return render_template('deep.html', namehtml='Deep')
+    return render_template('deep.html', namehtml='Deep', params=params)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,14 @@
+{
+
+    "params":
+    {
+        "local_server":"True",
+        "local_uri":"mysql+pymysql://root:@localhost/flasklearn",
+        "prod_uri":"mysql+pymysql://root:@localhost/flasklearn",
+        "fb_url":"https://facebook.com",
+        "tw_url":"https://twitter.com",
+        "gh_url":"https://github.com",
+        "blog_name":"deeps Blog",
+        "tag_line":"A Blog for the new age"
+    }
+} 
