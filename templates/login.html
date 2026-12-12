@@ -10,15 +10,18 @@
     }
 </style>
   <div class="text-center" style="padding-top: 100px; padding-bottom: 100px;">
-    <form class="form-signin", action="{{ url_for('dashboard') }}" method="post">
+    <form class="form-signin" action="{{ url_for('dashboard') }}" method="post">
       {% set fname = 'assets/img/'+  params['login_img']  %}
       <!-- <img class="mb-4" src="{{ params.login_img }}" alt="" width="72" height="72"> -->
       <img class="mb-4" src="{{ url_for('static', filename=fname) }}" alt="" width="72" height="72">
       <h1 class="h3 mb-3 font-weight-normal">admin login</h1>
-      <label for="inputEmail" class="sr-only">Email address</label>
-      <input type="email" id="inputEmail" class="form-control" placeholder="Email address" required autofocus>
-      <label for="inputPassword" class="sr-only">Password</label>
-      <input type="password" id="inputPassword" class="form-control" placeholder="Password" required>
+      {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+      {% endif %}
+      <label for="uname" class="sr-only">user name</label>
+      <input type="text" id="uname" name="uname" class="form-control" placeholder="username" required autofocus>
+      <label for="pass" class="sr-only">Password</label>
+      <input type="password" id="pass" name="pass" class="form-control" placeholder="Password" required>
       <div class="checkbox mb-3">
         <label>
           <input type="checkbox" value="remember-me"> Remember me
