@@ -5,6 +5,7 @@ import json
 from flask_mail import Mail
 import os
 from werkzeug.utils import secure_filename
+import math
 
 with open('templates/config.json', 'r') as c:
     params = json.loads(c.read())["params"]
@@ -50,8 +51,26 @@ class Posts(db.Model):
 
 @app.route('/')
 def home():
-    posts = Posts.query.filter_by().all()[0:params['no_of_posts']]
-    return render_template('index.html', params=params, posts= posts)
+    posts = Posts.query.filter_by().all()
+    # [0:params['no_of_posts']]
+
+    last_page = math.ceil(len(posts) / int(params['no_of_posts']))
+    page = request.args.get('page',type=int)
+
+    if (not str(page).isnumeric()):
+        page = 1
+    posts = posts[(page - 1) * int(params['no_of_posts']):(page - 1) * int(params['no_of_posts']) + int(params['no_of_posts'])]
+    if (page == 1):
+        prev ="#"
+        next = "/?page=" + str(page + 1)
+    elif (page == last_page):
+        prev = "/?page=" + str(page - 1)
+        next = "#"
+    else:
+        prev = "/?page=" + str(page - 1)
+        next = "/?page=" + str(page + 1)
+
+    return render_template('index.html', params=params, posts= posts, prev=prev, next=next)
 
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
@@ -104,7 +123,7 @@ def edit(sno):
 @app.route('/post/<string:post_slug>', methods=['GET'])
 def post_route(post_slug):
     post = Posts.query.filter_by(slug=post_slug).first()
-    return render_template('post.html', params=params, post=post)
+    return render_template('post.html', params=params, post=post,)
 
 @app.route('/about')
 def about():
@@ -155,7 +174,7 @@ def deep():
 def logout():
     session.pop('user')
     return redirect('/dashboard')
-    
+
 @app.route('/delete/<string:sno>', methods=['GET', 'POST'])
 def delete(sno):
     if 'user' in session and session['user'] == params['admin_user']:

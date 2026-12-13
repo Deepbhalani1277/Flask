@@ -33,8 +33,10 @@
             </div>
             <hr class="my-4" />
             {% endfor %}
-            <div class="d-flex justify-content-end mb-4"><a class="btn btn-primary text-uppercase" href="#!">Older Posts
-                    → </a></div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <a class="btn btn-primary text-uppercase" href="{{ prev }}">Prev Posts</a>
+                <a class="btn btn-primary text-uppercase" href="{{ next }}">Next Posts</a>
+            </div>
         </div>
     </div>
 </main>
